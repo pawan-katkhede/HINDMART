@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toys - HindMart</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #ffffff; }
+            25% { color: #ffcc00; }
+            50% { color: #ff6666; }
+            75% { color: #66ccff; }
+            100% { color: #ffffff; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideFromLeft {
+            from { 
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .site-title {
+            font-size: 28px;
+            font-weight: 700;
+            animation: 
+                slideFromLeft 0.1s ease-out,
+                colorChange 1s infinite,
+                pulse 1s infinite;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 36px;
+            color: #333;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6a11cb;
+        }
+        
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .discount {
+            background-color: #ff4757;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #6a11cb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #6a11cb;
+            color: #6a11cb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        /* Rating */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .review-count {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .age-range {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        /* Gender Tabs */
+        .gender-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .gender-tab {
+            padding: 10px 20px;
+            background-color: #eee;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .gender-tab.active {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        /* Floating Cart Button */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-cart:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 30px;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .product-image {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            .site-title {
+                font-size: 24px;
+            }
+            
+            .product-image {
+                height: 250px;
+            }
+            
+            .gender-tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <img src="HINDMART.png" alt="HindMart Logo" class="logo-img">
+                <h1 class="site-title">HindMart</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#Categories">Categories</a></li>
+                    <li><a href="">Deals</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Title -->
+    <div class="container">
+        <h1 class="page-title">Toys Collection</h1>
+        
+        <!-- Gender Tabs -->
+        <div class="gender-tabs">
+            <div class="gender-tab active" onclick="filterToys('all')">All Toys</div>
+            <div class="gender-tab" onclick="filterToys('boys')">Boys</div>
+            <div class="gender-tab" onclick="filterToys('girls')">Girls</div>
+        </div>
+    </div>
+    
+    <!-- Products Grid -->
+    <div class="container">
+        <div class="products-grid">
+            <!-- Boys Toy 1 - Remote Control Car -->
+            <div class="product-card" data-gender="boys">
+                <img src="https://m.media-amazon.com/images/I/812mdPgNVdL.jpg" alt="Remote Control Car" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Premium RC Car - 4WD Off-Road</h3>
+                    <p class="age-range">Ages: 6-12 years</p>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(342 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,299</span>
+                        <span class="original-price">₹1,999</span>
+                        <span class="discount">35% OFF</span>
+                    </div>
+                    <p>High-speed remote control car with 2.4GHz controller, LED lights, and rechargeable battery.</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Boys Toy 2 - Building Blocks Set -->
+            <div class="product-card" data-gender="boys">
+                <img src="https://images-eu.ssl-images-amazon.com/images/I/61ApMWF6RyL._AC_UL210_SR210,210_.jpg" alt="Building Blocks Set" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Mega Building Blocks Set (210 Pcs)</h3>
+                    <p class="age-range">Ages: 4-10 years</p>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="review-count">(287 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹899</span>
+                        <span class="original-price">₹1,499</span>
+                        <span class="discount">40% OFF</span>
+                    </div>
+                    <p>Creative construction toy with 210 colorful pieces to build various structures.</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Girls Toy 1 - Barbie Doll Set -->
+            <div class="product-card" data-gender="girls">
+                <img src="https://m.media-amazon.com/images/I/91GLWNMFdML.jpg" alt="Barbie Doll Set" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Barbie Fashionista Doll with 2 Outfits</h3>
+                    <p class="age-range">Ages: 3-8 years</p>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(512 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹799</span>
+                        <span class="original-price">₹1,299</span>
+                        <span class="discount">38% OFF</span>
+                    </div>
+                    <p>Beautiful Barbie doll with bendable legs and 2 fashionable outfits to change.</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Girls Toy 2 - Kitchen Playset -->
+            <div class="product-card" data-gender="girls">
+                <img src="https://m.media-amazon.com/images/I/71G94RkmMyL.jpg" alt="Kitchen Playset" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Mini Kitchen Playset with Utensils</h3>
+                    <p class="age-range">Ages: 3-7 years</p>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="review-count">(198 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,499</span>
+                        <span class="original-price">₹2,499</span>
+                        <span class="discount">40% OFF</span>
+                    </div>
+                    <p>Interactive kitchen set with stove, sink, utensils and pretend food items.</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Girls Toy 3 - Unicorn Plush Toy -->
+            <div class="product-card" data-gender="girls">
+                <img src="https://m.media-amazon.com/images/I/61ZlQlogpAS._UF1000,1000_QL80_.jpg" alt="Unicorn Plush Toy" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Jumbo Unicorn Soft Plush Toy (Pink)</h3>
+                    <p class="age-range">Ages: 1-6 years</p>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(423 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹599</span>
+                        <span class="original-price">₹999</span>
+                        <span class="discount">40% OFF</span>
+                    </div>
+                    <p>Super soft 18-inch unicorn plush toy with rainbow mane and tail.</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Girls Toy 4 - Princess Castle -->
+            <div class="product-card" data-gender="girls">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdZ8KqlSHZ8pPnYgGklGWB5atmpQb8ZeEs8g&s" alt="Princess Castle" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Disney Princess Royal Castle Playset</h3>
+                    <p class="age-range">Ages: 4-10 years</p>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(376 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹2,199</span>
+                        <span class="original-price">₹3,499</span>
+                        <span class="discount">37% OFF</span>
+                    </div>
+                    <p>Magical 3-story castle with 3 Disney princess figures and accessories.</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Cart Button -->
+    <div class="floating-cart">
+        🛒
+        <span class="cart-count">0</span>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h2>HindMart</h2>
+                <p>Your one-stop shop for all Indian household needs</p>
+            </div>
+            <div class="copyright">
+                &copy; 2025 HindMart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Simple filter functionality for gender tabs
+        function filterToys(gender) {
+            const toys = document.querySelectorAll('.product-card');
+            const tabs = document.querySelectorAll('.gender-tab');
+            
+            // Update active tab
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase().includes(gender)) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Show/hide toys based on gender filter
+            toys.forEach(toy => {
+                if (gender === 'all') {
+                    toy.style.display = 'block';
+                } else {
+                    if (toy.dataset.gender === gender) {
+                        toy.style.display = 'block';
+                    } else {
+                        toy.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="tracking.js"></script>
+</body>
+</html>

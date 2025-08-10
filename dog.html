@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Supplies - HindMart</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #ffffff; }
+            25% { color: #ffcc00; }
+            50% { color: #ff6666; }
+            75% { color: #66ccff; }
+            100% { color: #ffffff; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideFromLeft {
+            from { 
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .site-title {
+            font-size: 28px;
+            font-weight: 700;
+            animation: 
+                slideFromLeft 0.1s ease-out,
+                colorChange 1s infinite,
+                pulse 1s infinite;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 36px;
+            color: #333;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Dog Name Selection */
+        .dog-name-selection {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+        
+        .dog-name-selection h2 {
+            margin-bottom: 20px;
+            color: #6a11cb;
+        }
+        
+        .dog-name-selection p {
+            margin-bottom: 30px;
+            color: #666;
+        }
+        
+        .dog-names {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .dog-name-btn {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dog-name-btn:hover {
+            background-color: #6a11cb;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .custom-name-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-direction: column;
+        }
+        
+        .custom-name-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .custom-name-input button {
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-name-input button:hover {
+            background-color: #2575fc;
+        }
+        
+        .name-error {
+            color: #ff4757;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* More Pets Question */
+        .more-pets-question {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            text-align: center;
+            display: none;
+        }
+        
+        .more-pets-question h3 {
+            margin-bottom: 20px;
+            color: #6a11cb;
+        }
+        
+        .pet-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .pet-option-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid #6a11cb;
+            background-color: white;
+            color: #6a11cb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pet-option-btn:hover {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        /* Other Pet Info */
+        .other-pet-info {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            text-align: center;
+            display: none;
+        }
+        
+        .other-pet-info h3 {
+            margin-bottom: 20px;
+            color: #6a11cb;
+        }
+        
+        .pet-info-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .pet-info-form input, .pet-info-form select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .pet-info-form button {
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pet-info-form button:hover {
+            background-color: #2575fc;
+        }
+        
+        .sorry-message {
+            text-align: center;
+            margin-top: 20px;
+            color: #ff4757;
+            font-size: 18px;
+            display: none;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6a11cb;
+        }
+        
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .discount {
+            background-color: #ff4757;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #6a11cb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #6a11cb;
+            color: #6a11cb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        /* Rating */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .review-count {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* Dog Welcome Message */
+        .dog-welcome {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #6a11cb;
+            display: none;
+        }
+        
+        /* Floating Cart Button */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-cart:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 30px;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .dog-names {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .pet-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            .site-title {
+                font-size: 24px;
+            }
+            
+            .dog-names {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <img src="HINDMART.png" alt="HindMart Logo" class="logo-img">
+                <h1 class="site-title">HindMart</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#Categories">Categories</a></li>
+                    <li><a href="">Deals</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Title -->
+    <div class="container">
+        <h1 class="page-title">Pet Supplies</h1>
+    </div>
+    
+    <!-- Dog Name Selection -->
+    <div class="container">
+        <div class="dog-name-selection" id="nameSelection">
+            <h2>What's Your Dog's Name?</h2>
+            <p>Select your dog's name below to see personalized recommendations</p>
+            <div class="dog-names">
+                <button class="dog-name-btn" onclick="selectDogName('Max')">Max</button>
+                <button class="dog-name-btn" onclick="selectDogName('Bella')">Bella</button>
+                <button class="dog-name-btn" onclick="selectDogName('Rocky')">Rocky</button>
+                <button class="dog-name-btn" onclick="selectDogName('Luna')">Luna</button>
+                <button class="dog-name-btn" onclick="selectDogName('Molly')">Molly</button>
+                <button class="dog-name-btn" onclick="selectDogName('Bruno')">Bruno</button>
+                <button class="dog-name-btn" onclick="selectDogName('Bob')">Bob</button>
+                <button class="dog-name-btn" onclick="selectDogName('Charlie')">Charlie</button>
+                <button class="dog-name-btn" onclick="selectDogName('Daisy')">Daisy</button>
+            </div>
+            <div class="custom-name-input">
+                <input type="text" id="customName" placeholder="Or enter your dog's name">
+                <button onclick="useCustomName()">Go</button>
+                <div class="name-error" id="nameError">Please enter your dog's name</div>
+            </div>
+        </div>
+        
+        <div class="dog-welcome" id="dogWelcome">
+    <h2>Welcome, <span id="dogNameDisplay"></span>!</h2>
+    <p>Here are some great products for your furry friend</p>
+</div>
+        
+        <!-- More Pets Question -->
+        <div class="more-pets-question" id="morePetsQuestion">
+            <h3>Do you have more pets?</h3>
+            <div class="pet-options">
+                <button class="pet-option-btn" onclick="handlePetResponse(true)">Yes</button>
+                <button class="pet-option-btn" onclick="handlePetResponse(false)">No</button>
+            </div>
+        </div>
+        
+        <!-- Other Pet Info Form -->
+        <div class="other-pet-info" id="otherPetInfo">
+            <h3>Tell us about your other pet</h3>
+            <div class="pet-info-form">
+                <input type="text" id="otherPetName" placeholder="Pet's name">
+                <select id="otherPetType">
+                    <option value="">Select pet type</option>
+                    <option value="cat">Cat</option>
+                    <option value="parrot">Parrot</option>
+                    <option value="rabbit">Rabbit</option>
+                    <option value="fish">Fish</option>
+                    <option value="other">Other</option>
+                </select>
+                <button onclick="submitOtherPetInfo()">Submit</button>
+            </div>
+        </div>
+        
+        <div class="sorry-message" id="sorryMessage">
+            <p>😢 Sorry, we currently only have supplies for dogs. We'll add products for other pets soon!</p>
+        </div>
+    </div>
+    
+    <!-- Products Grid (initially hidden) -->
+    <div class="container" id="productsSection" style="display: none;">
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://www.puprise.com/wp-content/uploads/2018/07/Arden-Grange-Premium-Rich-in-Fresh-Chicken-Rice-Dry-Dog-Food.jpg" alt="Dog Food" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Premium Dog Food - Chicken & Rice</h3>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(428 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹799</span>
+                        <span class="original-price">₹999</span>
+                        <span class="discount">20% OFF</span>
+                    </div>
+                    <p>Complete nutrition with real chicken, rice and vegetables for adult dogs</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/91vWRq202gL._UF1000,1000_QL80_.jpg" alt="Dog Collar" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Leather Dog Collar with Name Tag</h3>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="review-count">(315 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹499</span>
+                        <span class="original-price">₹699</span>
+                        <span class="discount">29% OFF</span>
+                    </div>
+                    <p>Adjustable genuine leather collar with customizable name tag</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/91E5MptyF3L.jpg" alt="Dog Bed" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Orthopedic Dog Bed</h3>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(542 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,499</span>
+                        <span class="original-price">₹1,999</span>
+                        <span class="discount">25% OFF</span>
+                    </div>
+                    <p>Memory foam bed with removable washable cover for joint support</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/71tQ6eYZ8gL.jpg" alt="Dog Toy" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Chew Resistant Dog Toy</h3>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="review-count">(187 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹299</span>
+                        <span class="original-price">₹499</span>
+                        <span class="discount">40% OFF</span>
+                    </div>
+                    <p>Durable rubber toy with dental cleaning ridges</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img src="https://rukminim2.flixcart.com/image/704/844/xif0q/pet-shampoo/0/p/p/200-organic-dog-shampoo-for-healthy-shiny-coat-for-bulldog-dog-original-imahfvtyrpkhya6u.jpeg?q=90&crop=false" alt="Dog Shampoo" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Natural Dog Shampoo</h3>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">(156 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹349</span>
+                        <span class="original-price">₹499</span>
+                        <span class="discount">30% OFF</span>
+                    </div>
+                    <p>Organic shampoo with aloe vera and oatmeal for sensitive skin</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/71hdG7p2IQL.jpg" alt="Dog Leash" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Retractable Dog Leash</h3>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="review-count">(98 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹599</span>
+                        <span class="original-price">₹899</span>
+                        <span class="discount">33% OFF</span>
+                    </div>
+                    <p>16ft retractable leash with ergonomic handle and brake system</p>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Cart Button -->
+    <div class="floating-cart">
+        🛒
+        <span class="cart-count">0</span>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h2>HindMart</h2>
+                <p>Your one-stop shop for all Indian household needs</p>
+            </div>
+            <div class="copyright">
+                &copy; 2025 HindMart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function selectDogName(name) {
+            document.getElementById('dogNameDisplay').textContent = name;
+            document.getElementById('nameSelection').style.display = 'none';
+            document.getElementById('dogWelcome').style.display = 'block';
+            document.getElementById('morePetsQuestion').style.display = 'block';
+            
+            // Scroll to more pets question section
+            document.getElementById('morePetsQuestion').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function useCustomName() {
+            const customName = document.getElementById('customName').value.trim();
+            const nameError = document.getElementById('nameError');
+            
+            if (customName === '') {
+                nameError.style.display = 'block';
+                return;
+            }
+            
+            nameError.style.display = 'none';
+            selectDogName(customName);
+        }
+        
+        function handlePetResponse(hasMorePets) {
+    if (hasMorePets) {
+        document.getElementById('morePetsQuestion').style.display = 'none';
+        document.getElementById('otherPetInfo').style.display = 'block';
+        document.getElementById('otherPetInfo').scrollIntoView({ behavior: 'smooth' });
+    } else {
+        document.getElementById('morePetsQuestion').style.display = 'none';
+        document.getElementById('dogWelcome').style.display = 'block'; // Show welcome message
+        setTimeout(() => {
+            document.getElementById('productsSection').style.display = 'block';
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+    }
+}
+        
+      function submitOtherPetInfo() {
+    const petName = document.getElementById('otherPetName').value.trim();
+    const petType = document.getElementById('otherPetType').value;
+    
+    if (!petName || !petType) {
+        alert('Please enter both pet name and type');
+        return;
+    }
+    
+    document.getElementById('otherPetInfo').style.display = 'none';
+    document.getElementById('sorryMessage').style.display = 'block';
+    document.getElementById('dogWelcome').style.display = 'block'; // Show welcome message
+    
+    // After showing sorry message and welcome, then show products
+    setTimeout(() => {
+        document.getElementById('productsSection').style.display = 'block';
+        document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+    }, 500);
+}
+    </script>
+    <script src="tracking.js"></script>
+</body>
+</html>

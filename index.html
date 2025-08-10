@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HindMart - Your Favorite Indian Marketplace</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* Add this to your existing animations */
+@keyframes colorChange {
+    0% { color: #ffffff; }
+    25% { color: #ffcc00; }
+    50% { color: #ff6666; }
+    75% { color: #66ccff; }
+    100% { color: #ffffff; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideFromLeft {
+    from { 
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .site-title {
+    font-size: 28px;
+    font-weight: 700;
+    animation: 
+        slideFromLeft 0.1s ease-out,
+        colorChange 1s infinite,
+        pulse 1s infinite;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        .hero-content {
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: slideIn 1.2s ease-out;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #6a11cb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #333;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1) 0%, rgba(37, 117, 252, 0.1) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card:hover::before {
+            opacity: 1;
+        }
+        
+        .category-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover .category-img {
+            transform: scale(1.05);
+        }
+        
+        .category-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .category-card p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Quick Preview (hidden by default) */
+        .quick-preview {
+            position: absolute;
+            bottom: -150px;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .category-card:hover .quick-preview {
+            opacity: 1;
+            bottom: -160px;
+        }
+        
+        .preview-images {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .preview-images img {
+            width: 30%;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .view-more {
+            display: block;
+            text-align: center;
+            font-size: 12px;
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Floating Cart Button */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-cart:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 30px;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .categories {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            .site-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <img src="HINDMART.png" alt="HindMart Logo" class="logo-img">
+                <h1 class="site-title">HindMart</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#Categories">Categories</a></li>
+                    <li><a href="">Deals</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Welcome to HindMart</h1>
+            <p>India's favorite marketplace with the best prices and quality products for your family</p>
+            <a href="#" class="btn">Shop Now</a>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <div class="container">
+        <h2 class="section-title" id="Categories">Shop by Categories</h2>
+        <div class="categories">
+
+             <!-- Category 10 -->
+            <div class="category-card">
+                <a href="dog.html"><img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pet Supplies" class="category-img"></a>
+                <h3>Pet Supplies</h3>
+                <p>For Your Furry Friends</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1591769225440-811ad7d6eab2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            <!-- Category 7 -->
+            <div class="category-card">
+               <a href="toys.html"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Toys" class="category-img"></a>
+                <h3>Toys</h3>
+                <p>For Kids of All Ages</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1601001815894-4bb6c81416f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1594782915051-7b0e8a01d424?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            <!-- Category 1 -->
+            <div class="category-card">
+                <a href="mens-clothing.html"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Men's Clothing" class="category-img"></a>
+                <h3>Clothes (Male)</h3>
+                <p>Traditional & Western Wear</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            
+            <!-- Category 2 -->
+            <div class="category-card">
+                <a href="women-clothing.html"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Women's Clothing" class="category-img"></a>
+                <h3>Clothes (Female)</h3>
+                <p>Ethnic & Casual Wear</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            
+            <!-- Category 3 -->
+            <div class="category-card">
+                <a href="eletronics.html"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Electronics" class="category-img"></a>
+                <h3>Electronics</h3>
+                <p>Gadgets & Appliances</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            
+            <!-- Category 4 -->
+            <div class="category-card">
+                <a href="household.html"><img src="kitchen.webp" alt="Household" class="category-img"></a>
+                <h3>Household</h3>
+                <p>Home Essentials</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1583845112203-29329902330b?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            
+            <!-- Category 5 -->
+            <div class="category-card">
+                <a href="books.html"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Books" class="category-img"></a>
+                <h3>Books</h3>
+                <p>Educational & Fiction</p>
+                <div class="quick-preview">
+                    <div class="preview-images">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 1">
+                        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 2">
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Product 3">
+                    </div>
+                    <a href="#" class="view-more">View More →</a>
+                </div>
+            </div>
+            
+           
+          
+            
+            
+            
+            
+            
+            
+            
+           
+        </div>
+    </div>
+    
+
+    <!-- Floating Cart Button -->
+    <div class="floating-cart">
+        🛒
+        <span class="cart-count">0</span>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h2>HindMart</h2>
+                <p>Your one-stop shop for all Indian household needs</p>
+            </div>
+            <div class="copyright">
+                &copy; 2025 HindMart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="tracking.js"></script>
+</body>
+</html>
